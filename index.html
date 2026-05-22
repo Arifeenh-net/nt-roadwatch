@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NT RoadWatch | Prototype</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="#" class="brand screen-link" data-target="home">
+      <span class="logo">NT</span>
+      <span>
+        <strong>RoadWatch</strong>
+        <small>Road defect reporting prototype</small>
+      </span>
+    </a>
+
+    <button class="menu-button" id="menuButton" aria-label="Open navigation">☰</button>
+
+    <nav id="navMenu">
+      <button class="nav-button active" data-target="home">Home</button>
+      <button class="nav-button" data-target="submit">Report Defect</button>
+      <button class="nav-button" data-target="reports">My Reports</button>
+      <button class="nav-button" data-target="council">Council Review</button>
+      <button class="nav-button" data-target="contractor">Contractor Jobs</button>
+    </nav>
+
+    <div class="role-selector">
+      <label for="role">View as</label>
+      <select id="role">
+        <option value="Resident">Resident</option>
+        <option value="Council Officer">Council Officer</option>
+        <option value="Contractor">Contractor</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HOME PAGE -->
+    <section class="screen active" id="home">
+      <div class="hero">
+        <div>
+          <p class="label">Northern Territory community roads</p>
+          <h1>Report road defects and follow repair progress</h1>
+          <p class="intro">
+            NT RoadWatch is a prototype platform where residents can report
+            potholes, damaged signs and road hazards to the council.
+          </p>
+          <div class="button-row">
+            <button class="button primary screen-link" data-target="submit">Report a Defect</button>
+            <button class="button secondary screen-link" data-target="reports">Track My Report</button>
+          </div>
+        </div>
+
+        <aside class="notice">
+          <h2>Important notice</h2>
+          <p>For urgent hazards or emergencies, contact the appropriate council or emergency service directly.</p>
+          <div class="status-key">
+            <span><i class="dot submitted"></i>Submitted</span>
+            <span><i class="dot progress"></i>In Progress</span>
+            <span><i class="dot resolved"></i>Resolved</span>
+          </div>
+        </aside>
+      </div>
+
+      <div class="statistics" id="homeStatistics"></div>
+
+      <div class="dashboard">
+        <article class="card">
+          <div class="section-heading">
+            <h2>Recent reported issues</h2>
+            <button class="link-button screen-link" data-target="reports">View reports</button>
+          </div>
+          <div class="issue-list" id="recentIssues"></div>
+        </article>
+
+        <article class="card">
+          <h2>Location preview</h2>
+          <div class="map-preview">
+            <div class="road road-one"></div>
+            <div class="road road-two"></div>
+            <span class="pin pin-one">!</span>
+            <span class="pin pin-two">!</span>
+            <span class="pin pin-three">✓</span>
+            <small>Map preview only</small>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SUBMIT REPORT PAGE -->
+    <section class="screen" id="submit">
+      <div class="page-heading">
+        <div>
+          <p class="label">Resident service</p>
+          <h1>Submit a Road Defect Report</h1>
+          <p>Required fields are marked with an asterisk (*).</p>
+        </div>
+      </div>
+
+      <div class="form-layout">
+        <form class="card report-form" id="reportForm">
+          <div class="two-columns">
+            <div class="field">
+              <label for="defectType">Defect Type *</label>
+              <select id="defectType" required>
+                <option value="">Select a defect</option>
+                <option>Pothole</option>
+                <option>Damaged road sign</option>
+                <option>Road debris</option>
+                <option>Flooding / water hazard</option>
+                <option>Damaged road surface</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="severity">Observed Severity</label>
+              <select id="severity">
+                <option>Low</option>
+                <option selected>Medium</option>
+                <option>High</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="location">Location / Street Address *</label>
+            <input id="location" type="text" required placeholder="e.g. Chung Wah Terrace, Palmerston NT">
+          </div>
+
+          <div class="field">
+            <label for="description">Description *</label>
+            <textarea id="description" rows="5" required placeholder="Describe the road defect and its location."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="photo">Photo Evidence (optional)</label>
+            <input id="photo" type="file" accept=".jpg,.jpeg,.png">
+            <small>Accepted file types: JPG or PNG. This prototype stores the file name only.</small>
+          </div>
+
+          <label class="checkbox">
+            <input type="checkbox" required>
+            <span>I confirm this information is accurate to the best of my knowledge.</span>
+          </label>
+
+          <div class="button-row">
+            <button class="button secondary" type="reset">Clear</button>
+            <button class="button primary" type="submit">Submit Report</button>
+          </div>
+        </form>
+
+        <aside class="card tips">
+          <h2>Reporting Tips</h2>
+          <ol>
+            <li>Choose the closest defect category.</li>
+            <li>Give a clear road location.</li>
+            <li>Attach a photo only when safe.</li>
+            <li>Track progress in My Reports.</li>
+          </ol>
+          <p class="warning">Do not stop in an unsafe location to take a photo.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- RESIDENT REPORTS PAGE -->
+    <section class="screen" id="reports">
+      <div class="page-heading">
+        <div>
+          <p class="label">Resident account</p>
+          <h1>My Reports</h1>
+          <p>View progress for reports submitted through the prototype.</p>
+        </div>
+        <button class="button primary screen-link" data-target="submit">New Report</button>
+      </div>
+
+      <div class="card filter-row">
+        <label for="statusFilter">Filter by status</label>
+        <select id="statusFilter">
+          <option value="All">All</option>
+          <option>Submitted</option>
+          <option>Verified</option>
+          <option>Assigned</option>
+          <option>In Progress</option>
+          <option>Resolved</option>
+        </select>
+      </div>
+
+      <div class="report-list" id="reportList"></div>
+    </section>
+
+    <!-- COUNCIL PAGE -->
+    <section class="screen" id="council">
+      <div class="page-heading">
+        <div>
+          <p class="label">Staff portal</p>
+          <h1>Council Review Dashboard</h1>
+          <p>Review reports, select priority and assign repair work.</p>
+        </div>
+        <span class="role-badge">Council Officer</span>
+      </div>
+
+      <div class="access-message" id="councilAccess">
+        Select <strong>Council Officer</strong> from “View as” to use this page.
+      </div>
+
+      <div id="councilPanel">
+        <div class="statistics" id="councilStatistics"></div>
+
+        <div class="card table-card">
+          <table>
+            <thead>
+              <tr>
+                <th>Report</th>
+                <th>Location</th>
+                <th>Status</th>
+                <th>Priority</th>
+                <th>Contractor</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="councilTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTRACTOR PAGE -->
+    <section class="screen" id="contractor">
+      <div class="page-heading">
+        <div>
+          <p class="label">Contractor portal</p>
+          <h1>Assigned Repair Jobs</h1>
+          <p>Update the progress of work assigned by the council.</p>
+        </div>
+        <span class="role-badge green">Contractor</span>
+      </div>
+
+      <div class="access-message" id="contractorAccess">
+        Select <strong>Contractor</strong> from “View as” to use this page.
+      </div>
+
+      <div class="job-list" id="contractorJobs"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <footer class="footer">
+    <p><strong>NT RoadWatch</strong> — university prototype only. Reports are not sent to a real council.</p>
+    <button class="link-button" id="resetButton">Reset prototype data</button>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
